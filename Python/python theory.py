@@ -30,6 +30,16 @@ print(numbers)
 ==============================================
 3)What is Lambda Function?
 4) difference between append() and extend() with example
+append() adds the entire object as one element.
+    a = [1, 2, 3]
+a.append([4, 5])
+print(a) # output: [1, 2, 3, [4, 5]]
+extend() adds elements from an iterable one by one.
+  a = [1, 2, 3]
+a.extend([4, 5])
+print(a) # output: [1, 2, 3, 4, 5]
+
+  ===========================================================
 5)What is Exception Handling?
 6)What is the difference between map(), filter() and reduce()
 7)What is the difference between Shallow Copy and Deep Copy?
