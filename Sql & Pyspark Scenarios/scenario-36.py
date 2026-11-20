@@ -15,11 +15,4 @@ select id1+1 as nums from numbers_1 where id1+1 not in (select id1 from numbers_
 
 or 
 
-SELECT t1.id + 1 AS missing_num
-FROM numbers t1
-WHERE NOT EXISTS (
-    SELECT 1 
-    FROM numbers t2 
-    WHERE t2.id = t1.id + 1
-)
-  AND t1.id < (SELECT MAX(id) FROM numbers);
+select * from (select explode(sequence(min(num), max(num))) as num from numbers) a left anti join numbers b on a.num  = b.num
