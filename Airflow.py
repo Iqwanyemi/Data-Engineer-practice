@@ -93,4 +93,21 @@ with DAG(
 We can use TriggerDagRunOperator to trigger DAG2 after DAG1 completes successfully.
     Interview Answer: "In Cloud Composer, I use TriggerDagRunOperator to trigger
     the second DAG after the first DAG's tasks complete successfully. Alternatively, I can use ExternalTaskSensor when DAG2 needs to wait for DAG1."
+=========
+6.What is the purpose of Time Sensors in Airflow?
+A TimeSensor makes a task wait until a specific time before continuing.
+
+Key points:
+1. Waits until a specified time.
+2. Prevents downstream tasks from running too early.
+3. Useful when source data is expected at a particular time.
+4. mode="reschedule" frees the worker slot between checks.
+5. The configured DAG timezone matters.
+Interview answer:
+
+"We use TimeSensor when a task must wait until a particular time. For example, if a source system is expected to finish loading data by 10 AM, we can delay processing until then."
+
+Note: A TimeSensor checks the time, not whether the source data has actually arrived.
+    
+===============================================
 
