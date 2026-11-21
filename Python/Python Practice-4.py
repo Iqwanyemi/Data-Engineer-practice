@@ -25,3 +25,15 @@ arr1 = [3, 4, 5, 6, 7, 8]
 
 print(reverse(arr1))
 ========================
+3.Find the longest word in a given string.
+
+- Input: ""I am going to office""
+- Output: ""office""
+
+a = "I am going to office"
+
+words = a.split()
+
+longest = max(words, key=len)
+
+print(longest) # office
