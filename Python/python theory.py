@@ -18,7 +18,7 @@ Generates values one at a time, saving memory.
 Module = single .py file. Package = collection of modules organized in a directory.
 6. what is try,except block in py ?
 7. what is args and kwargs?
-
+8.cursor?
 1)What is the difference between List, Set and Dictionary?
 ==========================================================
 2)What is List Comprehension?
