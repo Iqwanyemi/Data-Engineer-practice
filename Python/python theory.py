@@ -108,3 +108,15 @@ a = s.split()
 
 b = max(a)
 print(b)
+=============================
+d = {'Tim': 18, 'Charlie': 12,
+     'Tiffany': 22, 'Robert': 25}
+
+res = sorted(set(d.values()), reverse=True)
+
+second = res[1]
+
+key = [k for k, v in d.items()
+       if v == second]
+
+print(" ".join(key))
