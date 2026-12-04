@@ -111,3 +111,9 @@ Note: A TimeSensor checks the time, not whether the source data has actually arr
     
 ===============================================
 7.GCSObjectExistenceSensor
+==================================================
+    6. What is the use of sensors?
+- Sensors are special operators that wait for a particular condition to be satisfied.
+- For example, waiting for a file to arrive in GCS before triggering a pipeline.
+- Once the condition is satisfied, the downstream task starts.
+Examples: GCSObjectExistenceSensor, ExternalTaskSensor, TimeSensor.
