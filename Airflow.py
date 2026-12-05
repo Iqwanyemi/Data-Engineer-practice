@@ -110,10 +110,89 @@ Interview answer:
 Note: A TimeSensor checks the time, not whether the source data has actually arrived.
     
 ===============================================
-7.GCSObjectExistenceSensor
-==================================================
-    6. What is the use of sensors?
+7.Sensors in Airflow are special operators that wait until a specific condition is satisfied before triggering downstream tasks.
+
+## **1. TimeSensor**
+
+- Waits until a specified time is reached.
+- Once the time is reached, the downstream task starts.
+- Example: Start data processing only after 10 AM.
+
+```
+from airflow.sensors.time_sensor import TimeSensorfrom datetime import timewait_time = TimeSensor(    task_id="wait_for_time",    target_time=time(10, 0),    mode="reschedule")
+```
+
+## **2. GCSObjectExistenceSensor**
+
+- Checks whether a specific file exists in a GCS bucket.
+- If the file is not available, it keeps checking at regular intervals.
+- Once the file arrives, the downstream task starts.
+
+```
+from airflow.providers.google.cloud.sensors \    .gcs import GCSObjectExistenceSensorwait_file = GCSObjectExistenceSensor(    task_id="wait_for_file",    bucket="raw-bucket",    object="input/sales.csv",    poke_interval=60,    timeout=3600,    mode="reschedule")
+```
+
+- `poke_interval=60`: Checks every 60 seconds.
+- `timeout=3600`: Fails if the condition is not satisfied within one hour.
+
+## **3. ExternalTaskSensor**
+
+- Waits for another DAG or a specific task in another DAG to complete.
+- Used to maintain dependencies between multiple DAGs.
+- Example: Start the transformation DAG only after the ingestion DAG succeeds.
+
+```
+from airflow.sensors.external_task \    import ExternalTaskSensorwait_dag = ExternalTaskSensor(    task_id="wait_for_ingestion",    external_dag_id="ingestion_dag",    external_task_id="load_data",    allowed_states=["success"],    mode="reschedule")
+```
+
+By default, it checks the external task for the corresponding logical date.
+
+## **Quick revision**
+
+| Sensor                   | Waits for                      |
+| ------------------------ | ------------------------------ |
+| TimeSensor               | Specific time                  |
+| GCSObjectExistenceSensor | File arrival in GCS            |
+| ExternalTaskSensor       | Another DAG or task completion |
+
+### **Sensor modes**
+
+- **poke:** Occupies a worker slot while waiting.
+- **reschedule:** Releases the worker slot between checks, improving resource utilization.
+
+For long waiting periods, I prefer `reschedule` mode or deferrable sensors where supported.
+===========================================
+6. What is the use of sensors?
 - Sensors are special operators that wait for a particular condition to be satisfied.
 - For example, waiting for a file to arrive in GCS before triggering a pipeline.
 - Once the condition is satisfied, the downstream task starts.
 Examples: GCSObjectExistenceSensor, ExternalTaskSensor, TimeSensor.
+=============================================
+8.`catchup=True` in Airflow automatically creates DAG runs for all missed scheduled intervals from the `start_date`, provided those intervals have completed.
+
+### **Example**
+
+```
+with DAG(    dag_id="daily_pipeline",    start_date=datetime(2026, 12, 1),    schedule="@daily",    catchup=True) as dag:
+```
+
+Suppose we enable the DAG on December 5.
+
+| Data interval date | catchup=True | catchup=False |
+| ------------------ | ------------ | ------------- |
+| Dec 1              | Runs         | Skipped       |
+| Dec 2              | Runs         | Skipped       |
+| Dec 3              | Runs         | Skipped       |
+| Dec 4              | Runs         | Runs          |
+
+### **Difference**
+
+- **catchup=True:** Processes all missed scheduled intervals.
+- **catchup=False:** Processes only the latest completed scheduled interval and continues with future schedules.
+
+### **When do we use it?**
+
+- **True:** When historical data processing is mandatory, such as daily financial transactions.
+- **False:** When we only need the latest data, such as refreshing a current dashboard.
+
+**Important:** Catchup creates historical DAG runs, but your ETL code must use the DAG's data interval to process the corresponding historical data correctly.
