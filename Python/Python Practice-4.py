@@ -37,3 +37,46 @@ words = a.split()
 longest = max(words, key=len)
 
 print(longest) # office
+====================================
+4.a=[1,1,2,2,3,4,5,5]
+
+first non-repeated value in the list 
+
+for i in a:
+  if a.count(i)==1:
+    print(i)
+    break
+ ===(or)====
+
+from collections import Counter
+
+freq = Counter(a)
+res = next((i for i in a if freq[i]==1),None)
+print(res) #3
+====================================
+5.d1 = {"a":10,"b":16}
+d2 = {"a":5,"c":20}
+from collections import Counter
+d3 = Counter(d1) + Counter(d2)
+
+print(dict(d3))
+===============================
+6.a = {"a", "b", "c", "d"}
+b = {"a", "b", "c", "d", "e", "f"}
+
+result = sorted(list(a) + list(b))
+
+print(result) # ['a', 'a', 'b', 'b', 'c', 'c', 'd', 'd', 'e', 'f']
+------(or)--------------
+from collections import Counter
+
+a = {"a", "b", "c", "d"}
+b = {"a", "b", "c", "d", "e", "f"}
+
+c = Counter(a) + Counter(b)
+
+result = sorted(c.elements())
+
+print(result)
+
+    
