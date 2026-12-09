@@ -109,6 +109,7 @@ a = s.split()
 b = max(a)
 print(b)
 =============================
+8) to find the second highest values key 
 d = {'Tim': 18, 'Charlie': 12,
      'Tiffany': 22, 'Robert': 25}
 
