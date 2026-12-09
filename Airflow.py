@@ -196,3 +196,34 @@ Suppose we enable the DAG on December 5.
 - **False:** When we only need the latest data, such as refreshing a current dashboard.
 
 **Important:** Catchup creates historical DAG runs, but your ETL code must use the DAG's data interval to process the corresponding historical data correctly.
+===============================================================
+    9. if task 2,3 fails need to call task 5 if success task4
+    
+    from airflow.utils.trigger_rule import TriggerRule
+
+task_4 = PythonOperator(
+    task_id="task_4",
+    python_callable=success_function,
+    trigger_rule=TriggerRule.ALL_SUCCESS
+)
+
+task_5 = PythonOperator(
+    task_id="task_5",
+    python_callable=failure_function,
+    trigger_rule=TriggerRule.ALL_FAILED
+)
+
+# Task dependencies
+task_1 >> [task_2, task_3]
+
+[task_2, task_3] >> task_4
+
+[task_2, task_3] >> task_5
+
+Common trigger rules
+Trigger rule	Meaning
+ALL_SUCCESS	All upstream tasks succeed
+ALL_FAILED	All upstream tasks fail or are upstream_failed
+ONE_FAILED	At least one upstream task fails or is upstream_failed
+ONE_SUCCESS	At least one upstream task succeeds
+ALL_DONE	All upstream tasks finish, regardless of status
