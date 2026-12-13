@@ -43,3 +43,8 @@ quarter → Returns quarter of the year.
 ===============================================
 1. find the orders which placed in last 1 month
 select *,date_diff(day,orderdate,current_date()) as days from Orders_date where date_diff(day,orderdate,current_date()) <=30;
+
+=====================
+Convert dt_fmt back to a date
+select to_date(dt_fmt, 'dd-MMM-yyyy')  dt_fmt from bronze.rand_dates;
+
