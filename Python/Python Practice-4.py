@@ -91,4 +91,12 @@ if response.status_code == 200:
     print(data)
 else:
     print("Error:", response.status_code)
+
+    ====================================
+8.  to take the index of the highest value - skip 1st row and if next 2 values are same value skip that value 
+lst = [3, 5, 5, 7, 8, 9]
+for i in range(1, len(lst) - 1):
+      if lst[i] == lst[i + 1]:
+        print(i + 2)
+        break
     
