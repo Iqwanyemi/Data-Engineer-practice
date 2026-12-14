@@ -78,5 +78,17 @@ c = Counter(a) + Counter(b)
 result = sorted(c.elements())
 
 print(result)
+=================================
+7.to connect rest api using Py
+import requests
 
+url = "https://jsonplaceholder.typicode.com/posts"
+
+response = requests.get(url, timeout=30)
+
+if response.status_code == 200:
+    data = response.json()
+    print(data)
+else:
+    print("Error:", response.status_code)
     
