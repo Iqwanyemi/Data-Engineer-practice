@@ -14,11 +14,14 @@ Uses the yield keyword instead of return.
 Generates values one at a time, saving memory.
 4. diff b/w set,tuple,list and dict?
 
-5.what is py packages and py modules?
+5.what is py packages and py modules and libraries?
 Module = single .py file. Package = collection of modules organized in a directory.
 6. what is try,except block in py ?
 7. what is args and kwargs?
 8.cursor?
+9.How to conect rest api with py
+10.mutable vs imutable
+11.map,reduce and filter
 1)What is the difference between List, Set and Dictionary?
 ==========================================================
 2)What is List Comprehension?
