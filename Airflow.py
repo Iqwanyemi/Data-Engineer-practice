@@ -227,3 +227,36 @@ ALL_FAILED	All upstream tasks fail or are upstream_failed
 ONE_FAILED	At least one upstream task fails or is upstream_failed
 ONE_SUCCESS	At least one upstream task succeeds
 ALL_DONE	All upstream tasks finish, regardless of status
+====================
+    1. What is a Hook in Airflow?
+A Hook is used to connect Airflow with an external system or service.
+
+For example, in your GCP data pipeline, Airflow needs to communicate with:
+- Google Cloud Storage (GCS)
+- Dataproc
+- BigQuery
+Hooks help establish these connections and execute operations.
+Common GCP hooks
+Hook	Purpose
+GCSHook	Read/write files in GCS
+BigQueryHook	Execute BigQuery queries
+DataprocHook	Interact with Dataproc
+GoogleBaseHook	Base class for Google Cloud connections
+Example: GCS Hook
+    
+from airflow.providers.google.cloud.hooks.gcs import GCSHook
+    def check_gcs_file():    
+    hook = GCSHook(        gcp_conn_id="google_cloud_default"    )    
+exists = hook.exists(        bucket_name="customer-raw",        object_name="customer.csv"    )   
+print(exists)
+
+
+Operator vs Hook vs Sensor
+Component	Purpose
+Operator	Defines a task
+Hook	Connects to an external system
+Sensor	Waits for a condition
+Example:
+- DataprocSubmitJobOperator submits a PySpark job.
+- GCSHook checks or accesses GCS files.
+- GCSObjectExistenceSensor waits for a file to arrive in GCS.
