@@ -114,3 +114,24 @@ while left < right:
     right -=1
 else:
     print("True")
+===================
+10.shallow copy and deep copy:
+import copy
+
+a=[[1,2],[3,4]]
+b=copy.copy(a)
+b[0][0]=100
+print(a)
+print(b)
+**output:
+[[100, 2], [3, 4]]
+[[100, 2], [3, 4]]
+-----------------------
+a=[[1,2],[3,4]]
+b=copy.deepcopy(a)
+b[0][0]=100
+print(a)
+print(b)
+**output:
+[[1, 2], [3, 4]]
+[[100, 2], [3, 4]]
