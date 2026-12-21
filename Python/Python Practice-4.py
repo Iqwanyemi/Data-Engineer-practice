@@ -99,4 +99,18 @@ for i in range(1, len(lst) - 1):
       if lst[i] == lst[i + 1]:
         print(i + 2)
         break
-    
+    =======================================
+    9. check the string is anagram - using 2 pointer approach:
+a = 'madami'
+
+left = 0
+right = len(a)-1
+
+while left < right:
+    if a[left] != a[right]:
+        print("False")
+        break
+    left +=1
+    right -=1
+else:
+    print("True")
